@@ -42,15 +42,13 @@ grid_agent/
     └── web_game.html             # Web game interface
 ```
 
-## 🤗 Model Weights
+## Model Weights
 
-Models are hosted on Hugging Face Hub:
+The trained model is included in this repository:
 
-**Download:** [https://huggingface.co/YOUR_USERNAME/grid-agent](https://huggingface.co/YOUR_USERNAME/grid-agent)
-
-| Model | Size | Description |
-|-------|------|-------------|
-| `best_model.pth` | 318 KB | Best performing DQN checkpoint |
+| Model | Size | Location |
+|-------|------|----------|
+| `best_model.pth` | 318 KB | `models/best_model.pth` |
 
 ## How It Works
 

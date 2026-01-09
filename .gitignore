@@ -14,15 +14,12 @@ env/
 .idea/
 *.swp
 
-# Large data files
+# Large data files only
 *.pkl
 *.csv
 
-# Model files (on Hugging Face)
-*.pth
-*.pt
-checkpoints/
-models/
+# Old checkpoints (keep best only)
+# checkpoints/
 
 # Chrome/Selenium
 chromedriver.exe
