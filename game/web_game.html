@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grid Game (AI Dataset Mode)</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #111;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        #controls {
+            margin-bottom: 20px;
+        }
+
+        #resetBtn {
+            padding: 10px 20px;
+            font-size: 16px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #resetBtn:hover {
+            background: #0056b3;
+        }
+
+        #grid {
+            display: grid;
+            grid-template-columns: repeat(5, 60px);
+            grid-gap: 10px;
+        }
+
+        .tile {
+            width: 60px;
+            height: 60px;
+            background: #222;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 24px;
+        }
+
+        /* Hidden state - default */
+        .tile.hidden {
+            background: #222;
+        }
+
+        /* Revealed and safe */
+        .tile.revealed.safe {
+            background: #28a745;
+        }
+
+        /* Revealed and bomb */
+        .tile.revealed.boom {
+            background: #dc3545;
+        }
+
+        .tile.revealed.safe::after {
+            content: "✓";
+        }
+
+        .tile.revealed.boom::after {
+            content: "💣";
+        }
+
+        /* Disable clicking on revealed tiles */
+        .tile.revealed {
+            pointer-events: none;
+            cursor: default;
+        }
+
+        #info {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="controls">
+        <button id="resetBtn">Reset Game</button>
+    </div>
+    <div id="grid"></div>
+    <div id="info">Click tiles to reveal. One bomb is hidden!</div>
+
+    <script>
+        const GRID_SIZE = 25; // 5x5 grid (t0–t24)
+        const grid = document.getElementById("grid");
+        const resetBtn = document.getElementById("resetBtn");
+        let bombIndex;
+        let gameOver = false;
+
+        function generateGrid() {
+            grid.innerHTML = "";
+            bombIndex = Math.floor(Math.random() * GRID_SIZE);
+            gameOver = false;
+
+            console.log("New game generated. Bomb at index:", bombIndex); // Debug log
+
+            for (let i = 0; i < GRID_SIZE; i++) {
+                const tile = document.createElement("div");
+                tile.classList.add("tile", "hidden");
+                tile.id = "t" + i;
+                tile.setAttribute("data-index", i);
+                tile.setAttribute("data-revealed", "false");
+                tile.addEventListener("click", () => handleClick(i, tile));
+                grid.appendChild(tile);
+            }
+        }
+
+        function handleClick(index, tile) {
+            // Prevent clicking if game is over or tile already revealed
+            if (gameOver || tile.getAttribute("data-revealed") === "true") {
+                return;
+            }
+
+            // Mark as revealed
+            tile.classList.remove("hidden");
+            tile.classList.add("revealed");
+            tile.setAttribute("data-revealed", "true");
+
+            if (index === bombIndex) {
+                // Bomb clicked
+                tile.classList.add("boom");
+                gameOver = true;
+
+                // Show alert immediately (no delay for cleaner Selenium handling)
+                setTimeout(() => {
+                    alert("Boom!");
+                }, 50);
+            } else {
+                // Safe tile
+                tile.classList.add("safe");
+            }
+        }
+
+        // Reset button
+        resetBtn.addEventListener("click", generateGrid);
+
+        // Initial game generation
+        window.addEventListener("load", generateGrid);
+
+        // REMOVED: focus event listener (was causing issues with Selenium)
+        // window.addEventListener("focus", generateGrid);
+    </script>
+</body>
+
+</html>

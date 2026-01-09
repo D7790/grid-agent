@@ -1,0 +1,36 @@
+# Git ignore for Grid Agent project
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Large data files
+*.pkl
+*.csv
+
+# Model files (on Hugging Face)
+*.pth
+*.pt
+checkpoints/
+models/
+
+# Chrome/Selenium
+chromedriver.exe
+chrome_temp_profile/
+
+# Images
+*.png
+
+# OS
+.DS_Store
+Thumbs.db
